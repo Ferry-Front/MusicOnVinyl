@@ -1,0 +1,541 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+.recently-viewed-carousel-container {
+  max-width: 1600px; /* 6 * 230px + 5 * 20px gaps + 120px padding = 1500px */
+  margin: 0 auto;
+  padding: 40px 60px; /* Increased side padding for arrows */
+ font-family:  'Poppins',  sans-serif;
+  position: relative;
+}
+
+/* Header Section */
+.recently-viewed-carousel-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.recently-viewed-carousel-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  text-align: center;
+}
+
+/* Carousel Wrapper */
+.recently-viewed-carousel-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 340px;
+}
+
+/* Navigation Arrows - Positioned outside the content area */
+.recently-viewed-carousel-arrow {
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid #333;
+  color: white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+  position: absolute;
+  transform: translateY(-100%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+}
+
+.recently-viewed-carousel-arrow:hover {
+  background: rgba(0, 0, 0, 0.9);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+.recently-viewed-carousel-arrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.recently-viewed-arrow-left {
+  left: 0px;
+}
+
+.recently-viewed-arrow-right {
+  right: 0px;
+}
+
+/* Carousel Content - Exact width for 6 albums */
+.recently-viewed-carousel-content {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto;
+}
+
+.recently-viewed-albums-container {
+  display: flex;
+  gap: 50px;
+  will-change: transform;
+}
+
+/* Album Card - Fixed dimensions for consistency */
+.recently-viewed-album-card {
+  flex: 0 0 230px;
+  cursor: pointer;
+  transform-origin: center;
+  position: relative;
+  transition: transform 0.1s ease;
+}
+
+
+/* Album Cover */
+.recently-viewed-album-cover {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recently-viewed-album-image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.recently-viewed-album-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.recently-viewed-default-image.hidden {
+  opacity: 0;
+}
+
+.recently-viewed-hover-image {
+  opacity: 0;
+}
+
+.recently-viewed-hover-image.visible {
+  opacity: 1;
+}
+
+/* Album Tags */
+.recently-viewed-album-tags {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  gap: 4px;
+  z-index: 2;
+}
+
+.recently-viewed-album-tag {
+  background: #ff4444;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.recently-viewed-album-tag.sale {
+  background: #ff4444;
+}
+
+.recently-viewed-album-tag.new {
+  background: #00aa44;
+}
+
+.recently-viewed-album-tag.limited {
+  background: #ff8800;
+}
+
+.recently-viewed-album-tag.default {
+  background: #666;
+}
+
+/* Availability Badge */
+.recently-viewed-availability-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 2;
+}
+
+.recently-viewed-availability-status {
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.recently-viewed-availability-status.in-stock {
+  background: rgba(0, 170, 68, 0.9);
+}
+
+.recently-viewed-availability-status.pre-order {
+  background: rgba(255, 136, 0, 0.9);
+}
+
+.recently-viewed-availability-status.sold-out {
+  background: rgba(255, 68, 68, 0.9);
+}
+
+/* Album Info */
+.recently-viewed-album-info {
+  text-align: left;
+  padding: 16px 0;
+  min-height: 100px;
+}
+
+.recently-viewed-album-artist {
+   font-family:  'Poppins',  sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.recently-viewed-album-title {
+  font-size: 1rem;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recently-viewed-album-genre {
+  font-size: 0.9rem;
+   font-family:  'Poppins',  sans-serif;
+  color: #999;
+  margin: 4px 0;
+  text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recently-viewed-album-pricing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.recently-viewed-album-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.recently-viewed-album-original-price {
+  font-size: 0.95rem;
+  color: #999;
+  text-decoration: line-through;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Empty State */
+.recently-viewed-empty {
+  text-align: center;
+  padding: 60px 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.recently-viewed-empty-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 16px 0;
+}
+
+.recently-viewed-empty-message {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Responsive Design - Maintaining infinite scroll for all sizes */
+@media (max-width: 1500px) {
+  .recently-viewed-carousel-container {
+    max-width: 1400px;
+    padding: 40px 55px;
+  }
+
+  .recently-viewed-album-card {
+    flex: 0 0 210px;
+  }
+
+  .recently-viewed-album-cover {
+    width: 210px;
+    height: 210px;
+  }
+
+  .recently-viewed-albums-container {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 1400px) {
+  .recently-viewed-carousel-container {
+    max-width: 1300px;
+    padding: 40px 50px;
+  }
+
+  .recently-viewed-album-card {
+    flex: 0 0 190px;
+  }
+
+  .recently-viewed-album-cover {
+    width: 190px;
+    height: 190px;
+  }
+
+  .recently-viewed-albums-container {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .recently-viewed-carousel-container {
+    max-width: 1200px;
+    padding: 40px 45px;
+  }
+
+  .recently-viewed-albums-container {
+    gap: 15px;
+  }
+
+  .recently-viewed-album-card {
+    flex: 0 0 175px;
+  }
+
+  .recently-viewed-album-cover {
+    width: 175px;
+    height: 175px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .recently-viewed-carousel-container {
+    max-width: 900px;
+    padding: 40px 40px;
+  }
+
+  .recently-viewed-album-card {
+    flex: 0 0 180px;
+  }
+
+  .recently-viewed-album-cover {
+    width: 180px;
+    height: 180px;
+  }
+
+  .recently-viewed-arrow-left {
+    left: -20px;
+  }
+  
+  .recently-viewed-arrow-right {
+    right: -20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .recently-viewed-carousel-container {
+    max-width: 700px;
+    padding: 30px 35px;
+  }
+
+  .recently-viewed-carousel-title {
+    font-size: 1.3rem;
+  }
+
+  .recently-viewed-album-card {
+    flex: 0 0 160px;
+  }
+
+  .recently-viewed-album-cover {
+    width: 160px;
+    height: 160px;
+  }
+
+  .recently-viewed-carousel-arrow {
+    width: 45px;
+    height: 45px;
+  }
+
+  .recently-viewed-arrow-left {
+    left: -18px;
+  }
+
+  .recently-viewed-arrow-right {
+    right: -18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .recently-viewed-carousel-container {
+    max-width: 500px;
+    padding: 20px 30px;
+  }
+
+  .recently-viewed-album-card {
+    flex: 0 0 140px;
+  }
+
+  .recently-viewed-album-cover {
+    width: 140px;
+    height: 140px;
+  }
+
+  .recently-viewed-carousel-title {
+    font-size: 1.2rem;
+  }
+
+  .recently-viewed-carousel-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .recently-viewed-arrow-left {
+    left: -15px;
+  }
+
+  .recently-viewed-arrow-right {
+    right: -15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .recently-viewed-carousel-container {
+    max-width: 400px;
+    padding: 15px 25px;
+  }
+
+  .recently-viewed-carousel-title {
+    font-size: 1.1rem;
+  }
+
+  .recently-viewed-carousel-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .recently-viewed-arrow-left {
+    left: -12px;
+  }
+
+  .recently-viewed-arrow-right {
+    right: -12px;
+  }
+
+  .recently-viewed-album-artist,
+  .recently-viewed-album-title,
+  .recently-viewed-album-price {
+    font-size: 0.85rem;
+  }
+
+  .recently-viewed-album-info {
+    padding: 10px 0;
+    min-height: 70px;
+  }
+}
+
+/* Loading and Error States */
+.recently-viewed-album-image.loading {
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recently-viewed-album-image.loading::after {
+  content: "Loading...";
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.recently-viewed-album-image.error {
+  background: #f8f8f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #ddd;
+}
+
+.recently-viewed-album-image.error::after {
+  content: "No Image";
+  color: #999;
+  font-size: 0.8rem;
+}
+
+/* Accessibility */
+.recently-viewed-album-card:focus {
+  outline: 3px solid #c5b680;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.recently-viewed-carousel-arrow:focus {
+  outline: 3px solid #c5b680;
+  outline-offset: 2px;
+}
+
+/* Smooth animations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .recently-viewed-album-cover {
+    border: 2px solid #000;
+  }
+  
+  .recently-viewed-carousel-arrow {
+    border: 2px solid #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .recently-viewed-albums-container,
+  .recently-viewed-album-card,
+  .recently-viewed-carousel-arrow {
+    transition: none;
+  }
+  
+  .recently-viewed-album-card:hover {
+    transform: none;
+  }
+}

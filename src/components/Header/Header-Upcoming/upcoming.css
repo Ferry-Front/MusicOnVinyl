@@ -1,0 +1,477 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+.up-releases {
+  
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: white;
+  font-family:  'Poppins',  sans-serif;
+}
+
+/* Header Styles - Isolated from grid */
+.up-releases-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+  
+}
+
+.up-releases-header h1 {
+  font-family:  'Poppins',  sans-serif;
+  font-size: 41.4px;
+  font-weight: 700;
+  color: #111827;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+.up-view-all-btn {
+  background: none;
+  border: none;
+  color: #252525;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  padding-top: 10px;
+  font-family:  'Poppins',  sans-serif;
+}
+
+.up-view-all-btn:hover {
+  color: #c5b680;
+  text-decoration: none;
+}
+
+
+.up-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.up-card-hover {
+  transition: transform 0.2s ease;
+}
+
+
+.up-image-container {
+  
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: #f3f4f6;
+  overflow: hidden;
+  cursor: pointer;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.up-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.up-main-image {
+  position: relative;
+
+}
+
+.up-hover-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  opacity: 0;
+}
+
+.up-main-image.up-fade-out {
+  opacity: 0;
+}
+
+.up-hover-image.up-fade-in {
+  opacity: 1;
+}
+
+/* Tags Styles */
+.up-tags {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  z-index: 3;
+  font-family:  'Poppins',  sans-serif;
+}
+
+.up-tag {
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.up-tag-sale {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+
+.up-hover-title-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+  z-index: 3;
+}
+
+.up-hover-title-overlay.up-visible {
+  opacity: 1;
+}
+
+.up-hover-title {
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+  display: block;
+   font-family:  'Poppins',  sans-serif;
+}
+
+/* Album Info */
+.up-info {
+  padding: 16px 0;
+  font-family:  'Poppins',  sans-serif;
+}
+
+.up-artist {
+  font-weight: 700;
+  color: #000000;
+  font-size: 18px;
+  margin: 0 0 4px 0;
+  line-height: 1.25;
+}
+
+.up-title {
+  color: #101010;
+  font-weight: 400;
+  font-size: 18px;
+  margin: 0 0 12px 0;
+  transition: color 0.3s;
+  cursor: pointer;
+}
+
+.up-title:hover {
+  color: #c5b680;
+}
+
+/* Price Styles */
+.up-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.up-current-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.up-original-price {
+  font-size: 0.95rem;
+  color: #999;
+  text-decoration: line-through;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Medium Desktop - 4 columns smaller (991px - 1150px) */
+@media (max-width: 1150px) and (min-width: 991px) {
+  .up-releases {
+    padding: 22px 18px;
+  }
+
+  .up-releases-header {
+    margin-bottom: 26px;
+  }
+
+  .up-releases-header h1 {
+    font-size: 42px;
+  }
+
+  .up-view-all-btn {
+    font-size: 14px;
+    padding-top: 9px;
+  }
+
+  .up-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .up-image-container {
+    max-width: 250px;
+  }
+
+  .up-info {
+    padding: 14px 0;
+  }
+
+  .up-artist {
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+
+  .up-title {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .up-current-price {
+    font-size: 1rem;
+  }
+
+  .up-original-price {
+    font-size: 0.85rem;
+  }
+}
+
+/* Tablet Responsive Design (768px - 990px) */
+@media (max-width: 990px) and (min-width: 768px) {
+  .up-releases {
+    padding: 20px 16px;
+  }
+
+  .up-releases-header {
+    margin-bottom: 28px;
+  }
+
+  .up-releases-header h1 {
+    font-size: 40px;
+  }
+
+  .up-view-all-btn {
+    font-size: 14px;
+    padding-top: 8px;
+  }
+
+  .up-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .up-image-container {
+    max-width: 420px;
+  }
+
+  .up-info {
+    padding: 16px 0;
+  }
+
+  .up-artist {
+    font-size: 18px;
+    margin-bottom: 3px;
+  }
+
+  .up-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .up-current-price {
+    font-size: 1.1rem;
+  }
+
+  .up-original-price {
+    font-size: 0.9rem;
+  }
+}
+
+/* Small Tablet / Large Mobile (481px - 767px) */
+@media (max-width: 767px) and (min-width: 481px) {
+  .up-releases {
+    padding: 18px 14px;
+  }
+
+  .up-releases-header {
+    margin-bottom: 24px;
+  }
+
+  .up-releases-header h1 {
+    font-size: 34px;
+  }
+
+  .up-view-all-btn {
+    font-size: 14px;
+    padding-top: 8px;
+  }
+
+  .up-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .up-image-container {
+    max-width: 320px;
+  }
+
+  .up-info {
+    padding: 14px 0;
+  }
+
+  .up-artist {
+    font-size: 17px;
+    margin-bottom: 3px;
+  }
+
+  .up-title {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .up-current-price {
+    font-size: 1rem;
+  }
+
+  .up-original-price {
+    font-size: 0.85rem;
+  }
+}
+
+/* Standard Mobile (361px - 480px) */
+@media (max-width: 480px) and (min-width: 361px) {
+  .up-releases {
+    padding: 16px 12px;
+  }
+
+  .up-releases-header {
+    margin-bottom: 22px;
+  }
+
+  .up-releases-header h1 {
+    font-size: 30px;
+  }
+
+  .up-view-all-btn {
+    font-size: 14px;
+    padding-top: 8px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .up-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  .up-image-container {
+    max-width: 210px;
+  }
+
+  .up-info {
+    padding: 12px 0;
+  }
+
+  .up-artist {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  .up-title {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .up-current-price {
+    font-size: 0.95rem;
+  }
+
+  .up-original-price {
+    font-size: 0.8rem;
+  }
+
+  .up-tag {
+    padding: 3px 10px;
+    font-size: 10px;
+  }
+}
+
+/* Small Mobile (up to 360px) */
+@media (max-width: 360px) {
+  .up-releases {
+    padding: 14px 10px;
+  }
+
+  .up-releases-header {
+    margin-bottom: 20px;
+  }
+
+  .up-releases-header h1 {
+    font-size: 26px;
+  }
+
+  .up-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .up-image-container {
+    max-width: 160px;
+  }
+
+  .up-info {
+    padding: 10px 0;
+    text-align: center;
+  }
+
+  .up-artist {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .up-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .up-current-price {
+    font-size: 0.9rem;
+  }
+
+  .up-original-price {
+    font-size: 0.75rem;
+  }
+
+  .up-tag {
+    padding: 2px 8px;
+    font-size: 9px;
+  }
+}
